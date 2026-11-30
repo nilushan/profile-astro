@@ -13,13 +13,12 @@ import { getCollection } from "astro:content";
 const { experience, skillCategories, ctas } = portfolioData;
 const cta = ctas.home;
 
-// Curate the homepage around the strongest production outcomes rather than
-// sorting by article publication date.
+// Show one production platform, one applied AI workflow, and one shipped web app.
 const allProjects = await getCollection('projects');
 const homepageProjectOrder = [
-  'gcp-cost-optimization',
   'iot-platform-migration',
-  'third-party-api-platform',
+  'ownstack-ai-receptionist',
+  'lumen-daily',
 ];
 const featuredProjects = allProjects
   .filter((project) => homepageProjectOrder.includes(project.id))
@@ -182,8 +181,7 @@ const recentExperience = experience.slice(0, 2);
           Featured <span class="text-primary">Projects</span>
         </h2>
         <p class="text-lg lg:text-xl text-base-content/70 max-w-3xl mx-auto leading-relaxed">
-          Here are some of my most impactful projects that demonstrate my
-          expertise in full-stack development and cloud architecture.
+          A production cloud platform, a voice AI workflow for my business, and an installable web app.
         </p>
       </div>
 
