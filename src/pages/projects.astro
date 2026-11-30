@@ -23,15 +23,18 @@ const sortedProjects = allProjects.sort((a, b) => {
   return new Date(b.data.publishDate).getTime() - new Date(a.data.publishDate).getTime()
 })
 
-// Extract unique technologies for filtering
-const allTechnologies = new Set<string>()
-sortedProjects.forEach(project => {
-  project.data.technologies?.forEach(tech => allTechnologies.add(tech))
-})
-const technologies = Array.from(allTechnologies).sort()
+const groups = [
+  { id: 'professional', title: 'Professional Engineering', description: 'Production platforms, integrations and cloud architecture.' },
+  { id: 'ownstack', title: 'OwnStack Work', description: 'Client websites, commerce and tools for my own business.' },
+  { id: 'personal', title: 'Personal Products & Visualisations', description: 'Apps, interactive visualisations and engineering experiments.' },
+] as const
+const projectGroups = groups.map(group => ({
+  ...group,
+  projects: sortedProjects.filter(project => project.data.workType === group.id),
+})).filter(group => group.projects.length > 0)
 ---
 
-<Layout title="Projects - Nilushan Silva" description="Explore my portfolio of full-stack development and cloud engineering projects, featuring IoT platforms, voice control systems, and web applications.">
+<Layout title="Projects - Nilushan Silva" description="Explore my portfolio of full-stack development and cloud engineering projects, spanning production platforms, client work and independent products.">
   <!-- Page Header - Tall -->
   <section class="hero min-h-[400px] sm:min-h-[500px] relative overflow-hidden tech-grid">
     <!-- Animated gradient background -->
@@ -40,10 +43,10 @@ const technologies = Array.from(allTechnologies).sort()
     <div class="hero-content text-center relative z-10 w-full py-12 sm:py-16 lg:py-24">
       <div class="max-w-3xl mx-auto">
         <h1 class="text-display-lg font-display mb-4 sm:mb-6 text-base-content">
-          Featured <span class="text-accent">Projects</span>
+          Selected <span class="text-accent">Projects</span>
         </h1>
         <p class="text-base sm:text-lg lg:text-xl text-base-content/70 max-w-3xl mx-auto leading-relaxed font-light">
-          A showcase of my most impactful work in full-stack development, cloud architecture, and IoT solutions.
+          Production engineering, work through OwnStack Digital, and independent projects.
         </p>
       </div>
     </div>
@@ -52,25 +55,22 @@ const technologies = Array.from(allTechnologies).sort()
   <!-- Projects Grid -->
   <section class="py-12 sm:py-16 lg:py-24">
     <div class="container mx-auto px-4">
-      <!-- Filter buttons -->
-      <div class="flex flex-wrap gap-2 justify-center mb-8 sm:mb-10 lg:mb-12">
-        <button class="btn h-11 min-h-11 btn-primary filter-btn text-sm" data-filter="all">
-          All Projects
-        </button>
-        {technologies.slice(0, 8).map(tech => (
-          <button class="btn h-11 min-h-11 btn-outline filter-btn text-sm" data-filter={tech}>
-            {tech}
-          </button>
+      <nav aria-label="Project sections" class="flex flex-wrap gap-3 justify-center mb-14">
+        {projectGroups.map(group => (
+          <a class="btn btn-outline h-auto min-h-11 whitespace-normal text-center" href={`#${group.id}`}>{group.title}</a>
         ))}
-      </div>
+      </nav>
 
-      <!-- Projects with masonry layout -->
-      <div id="projects-container">
-        <ProjectsGallery
-          projects={sortedProjects}
-          showAll={true}
-          layout="grid"
-        />
+      <div class="space-y-20">
+        {projectGroups.map(group => (
+          <section id={group.id} aria-labelledby={`${group.id}-heading`} class="scroll-mt-24">
+            <div class="mb-7">
+              <h2 id={`${group.id}-heading`} class="text-3xl lg:text-4xl font-display font-bold">{group.title}</h2>
+              <p class="mt-2 text-base-content/70">{group.description}</p>
+            </div>
+            <ProjectsGallery projects={group.projects} showAll={true} layout="grid" />
+          </section>
+        ))}
       </div>
 
       <!-- Call to Action Section -->
@@ -80,55 +80,4 @@ const technologies = Array.from(allTechnologies).sort()
     </div>
   </section>
 
-  <script>
-    // Simple filter functionality
-    document.addEventListener('DOMContentLoaded', () => {
-      const filterButtons = document.querySelectorAll('.filter-btn')
-      const projectCards = document.querySelectorAll('[data-project-card]')
-
-      filterButtons.forEach(button => {
-        button.addEventListener('click', () => {
-          const filter = button.getAttribute('data-filter')
-
-          // Update active button
-          filterButtons.forEach(btn => {
-            btn.classList.remove('btn-primary')
-            btn.classList.add('btn-outline')
-          })
-          button.classList.add('btn-primary')
-          button.classList.remove('btn-outline')
-
-          // Filter projects
-          projectCards.forEach(card => {
-            const cardElement = card as HTMLElement
-            const technologies = card.getAttribute('data-technologies')?.split(',') || []
-
-            if (filter === 'all' || (filter && technologies.includes(filter))) {
-              cardElement.style.display = ''
-              card.classList.add('animate-fade-in')
-            } else {
-              cardElement.style.display = 'none'
-            }
-          })
-        })
-      })
-    })
-  </script>
-
-  <style>
-    @keyframes fade-in {
-      from {
-        opacity: 0;
-        transform: translateY(10px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-fade-in {
-      animation: fade-in 0.3s ease-out;
-    }
-  </style>
 </Layout>

@@ -18,6 +18,8 @@ const projects = defineCollection({
     gallery: z.array(z.string()).optional(),
     github: z.string().optional(),
     demo: z.string().optional(),
+    demoLabel: z.string().optional(),
+    workType: z.enum(["professional", "ownstack", "personal"]).default("professional"),
     client: z.string().optional(),
     team: z.array(z.string()).optional(),
     role: z.string().optional(),

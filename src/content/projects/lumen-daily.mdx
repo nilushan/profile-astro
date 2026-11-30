@@ -1,0 +1,29 @@
+---
+title: "Lumen Daily"
+description: "An installable web app for daily Scripture, narrated readings and guided prayer, with progress saved on the device."
+period: "2026"
+status: "ongoing"
+featured: true
+workType: "personal"
+category: "web"
+image: "/images/projects/lumen-daily.jpg"
+imageFit: "contain"
+role: "Creator and full-stack developer"
+technologies: ["Astro", "Cloudflare Workers", "ElevenLabs", "GitHub Actions"]
+achievements: ["Built a daily reader with audio, artwork and date browsing", "Added guided Rosary resume and separate narration and music controls", "Automated per-passage narration generation and coverage checks"]
+demo: "https://lumendaily.own-stack.com/"
+demoLabel: "Open Lumen Daily"
+publishDate: 2026-11-30
+---
+
+## Why I built it
+
+I wanted one place to read or listen to the daily Scripture and continue a prayer without having to find my place again.
+
+## What I built
+
+I built the Astro site, its installable home-screen experience, the reading and prayer interfaces, and the scripts that prepare readings and audio. The prayer player keeps narration and music separate so listeners can control each independently. Reading preferences and prayer progress stay on the device.
+
+## Engineering decision
+
+I pre-generate the reading data and passage audio and serve them as static assets. A scheduled workflow checks gaps and generates missing narration separately from the app. Listening does not have to wait for a live synthesis request, and the static site can serve the same assets to browsers and installed web apps.

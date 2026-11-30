@@ -1,0 +1,29 @@
+---
+title: "OwnStack AI Receptionist"
+description: "A voice AI receptionist for OwnStack’s business number that takes customer enquiries and can hand a call to a person."
+period: "2026"
+status: "ongoing"
+featured: true
+workType: "ownstack"
+category: "ai"
+role: "Creator and integration developer"
+technologies: ["Vapi", "Twilio", "TypeScript", "Hono", "Cloudflare Workers", "D1", "Resend"]
+achievements: ["Built inbound voice flows for the OwnStack business number", "Saved caller-confirmed enquiries through validated tools", "Configured a human handoff path with a leave-a-message fallback"]
+publishDate: 2026-11-30
+---
+
+## The problem
+
+A small team cannot always pick up its business phone. The system should capture what the caller needs without leaving them stuck with an assistant when they want to speak to the team.
+
+## What I built
+
+I built the OwnStack receptionist’s call flow and its backend tools. The assistant can answer a call, look up service information, and capture an enquiry. A narrow backend tool validates and saves the details the caller confirmed. The human handoff is configured separately, with a message path when transfer is unavailable. I keep provider configuration checks distinct from real-call acceptance testing.
+
+## Engineering decision
+
+The model conducts the conversation, but backend tools validate writes and determine what the system can promise. An enquiry is not a confirmed appointment. The design supports a real person taking over without giving the model unrestricted access to business records.
+
+## Related work
+
+The [AI Voice Service Agent Prototype](/projects/ai-voice-service-agent) is a separate exploration of drafting jobs for operator review. This case study covers OwnStack’s enquiry and phone handoff workflow.
