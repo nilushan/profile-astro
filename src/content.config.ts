@@ -14,6 +14,8 @@ const projects = defineCollection({
     challenges: z.array(z.string()).optional(),
     outcomes: z.array(z.string()).optional(),
     image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    screenshots: z.array(z.object({ image: z.string(), caption: z.string() })).optional(),
     imageFit: z.enum(['cover', 'contain']).default('cover'),
     gallery: z.array(z.string()).optional(),
     github: z.string().optional(),

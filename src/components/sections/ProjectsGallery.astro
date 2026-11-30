@@ -77,7 +77,7 @@ const statusColors = {
         {project.data.image && resolveImage(project.data.image) ? (
           <DynamicImage
             src={project.data.image}
-            alt={`${project.data.title} - ${project.data.description}`}
+            alt={project.data.imageAlt ?? `${project.data.title} - ${project.data.description}`}
             class={`${layout === 'list' ? 'w-full h-48 rounded-xl lg:h-full' : 'w-full h-48 rounded-xl'} ${project.data.imageFit === 'contain' ? 'object-contain' : 'object-cover'}`}
             loading="lazy"
           />
